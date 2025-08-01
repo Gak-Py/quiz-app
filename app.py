@@ -31,7 +31,7 @@ st.markdown("""
     }
     /* 回答ボタン用 */
     div.stButton > button.answer-btn {
-        background-color: #e53935 !important; /* 赤 */
+        background-color: #e53935 !important;
         color: white !important;
         border-color: #b71c1c !important;
         font-weight: bold;
@@ -54,13 +54,27 @@ st.markdown("""
 with open("japanese_food_quizzes.json", encoding="utf-8") as f:
     all_quizzes = json.load(f)
 
-# 難易度追加（仮）
-for i, q in enumerate(all_quizzes):
-    q["difficulty"] = "hard" if i % 20 == 0 else "normal"
+def get_quiz_list_with_hard_included(all_quizzes, total=10, hard_count=1):
+    # difficultyで分類
+    hard_qs = [q for q in all_quizzes if q.get("difficulty", "").lower() == "hard"]
+    other_qs = [q for q in all_quizzes if q.get("difficulty", "").lower() != "hard"]
 
-# セッション初期化
+    if len(hard_qs) < hard_count:
+        raise ValueError(f"hard問題が{hard_count}問未満です。")
+
+    if len(other_qs) < (total - hard_count):
+        raise ValueError(f"normal問題が{total - hard_count}問未満です。")
+
+    selected_hard = random.sample(hard_qs, hard_count)
+    selected_others = random.sample(other_qs, total - hard_count)
+
+    quiz_list = selected_hard + selected_others
+    random.shuffle(quiz_list)
+    return quiz_list
+
+# セッション初期化（hard問題1問必須で10問）
 if "quiz_list" not in st.session_state:
-    st.session_state.quiz_list = random.sample(all_quizzes, 10)
+    st.session_state.quiz_list = get_quiz_list_with_hard_included(all_quizzes, total=10, hard_count=1)
 if "index" not in st.session_state:
     st.session_state.index = 0
 if "score" not in st.session_state:
@@ -87,7 +101,7 @@ if st.session_state.index >= 10:
         st.success("難問、すごい！かなりの実力です！")
 
     if st.button("もう一回やる！"):
-        st.session_state.quiz_list = random.sample(all_quizzes, 10)
+        st.session_state.quiz_list = get_quiz_list_with_hard_included(all_quizzes, total=10, hard_count=1)
         st.session_state.index = 0
         st.session_state.score = 0
         st.session_state.hard_correct = 0
@@ -102,14 +116,20 @@ quiz = st.session_state.quiz_list[st.session_state.index]
 
 st.title("🍣 日本の食べ物クイズ（10問チャレンジ）")
 st.markdown(f"<h4>問題 {st.session_state.index + 1} / 10</h4>", unsafe_allow_html=True)
+
+# 🔴 難問ラベルを表示
+if quiz.get("difficulty", "").lower() == "hard":
+    st.markdown('<div style="color: red; font-weight: bold; font-size: 20px;">🔴 難問!!</div>', unsafe_allow_html=True)
+
+# 質問表示
 st.markdown(f"<div style='background:#f0f4f8;padding:1.5rem;border-radius:15px;margin-bottom:2rem;'><b>{quiz['question']}</b></div>", unsafe_allow_html=True)
 
-# 選択肢をシャッフルしてセッションに保持（最初だけ）
+# 選択肢をシャッフル（初回のみ）
 if not st.session_state.shuffled_options:
     st.session_state.shuffled_options = copy.deepcopy(quiz["options"])
     random.shuffle(st.session_state.shuffled_options)
 
-# 選択肢ボタン表示（横並び）
+# 選択肢表示（横並び）
 cols = st.columns(len(st.session_state.shuffled_options))
 for i, option in enumerate(st.session_state.shuffled_options):
     btn_key = f"opt_{st.session_state.index}_{i}"
@@ -134,7 +154,7 @@ if st.button("回答する", disabled=disabled):
     st.session_state.answered = True
     if st.session_state.selected_answer == quiz["answer"]:
         st.session_state.score += 1
-        if quiz["difficulty"] == "hard":
+        if quiz.get("difficulty", "").lower() == "hard":
             st.session_state.hard_correct += 1
     st.rerun()
 
@@ -145,13 +165,12 @@ if st.session_state.answered:
     else:
         st.error(f"不正解💦 正解は「{quiz['answer']}」です。")
 
-    # 次の問題へボタン
     if st.session_state.index < 9:
         if st.button("次の問題へ"):
             st.session_state.index += 1
             st.session_state.answered = False
             st.session_state.selected_answer = None
-            st.session_state.shuffled_options = []  # 次の問題で新たにシャッフルしたいのでリセット
+            st.session_state.shuffled_options = []
             st.rerun()
     else:
         st.markdown("### 🎉 最後の問題でした！")

@@ -33,7 +33,7 @@
     "question": "てんぷらの衣に使う材料は？",
     "options": ["小麦粉と水", "米粉と水", "パン粉", "そば粉"],
     "answer": "小麦粉と水",
-    "difficulty": "normal"
+    "difficulty": "hard"
   },
   {
     "question": "日本の伝統的な甘味で、餅にあんこを包んだものは？",
@@ -51,7 +51,7 @@
     "question": "おにぎりの形として一般的でないのは？",
     "options": ["三角", "丸", "四角", "星形"],
     "answer": "星形",
-    "difficulty": "hard"
+    "difficulty": "normal"
   },
   {
     "question": "すき焼きの割り下の主な調味料は？",
@@ -62,7 +62,7 @@
       "塩・砂糖・みりん"
     ],
     "answer": "醤油・砂糖・みりん",
-    "difficulty": "normal"
+    "difficulty": "hard"
   },
   {
     "question": "お茶漬けにかけるものは？",
@@ -80,7 +80,7 @@
     "question": "おでんの主な具材でないものは？",
     "options": ["大根", "たまご", "カレー", "こんにゃく"],
     "answer": "カレー",
-    "difficulty": "hard"
+    "difficulty": "normal"
   },
   {
     "question": "日本の伝統的な麺類、そばの原料は？",
@@ -121,7 +121,7 @@
     "question": "おせち料理に入っていないものは？",
     "options": ["栗きんとん", "黒豆", "カレーライス", "伊達巻"],
     "answer": "カレーライス",
-    "difficulty": "hard"
+    "difficulty": "normal"
   },
   {
     "question": "だしの材料としてよく使われるものは？",
