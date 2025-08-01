@@ -1,0 +1,132 @@
+[
+  {
+    "question": "寿司で使われる生の魚を何という？",
+    "options": ["刺身", "焼き魚", "煮魚", "干物"],
+    "answer": "刺身",
+    "difficulty": "normal"
+  },
+  {
+    "question": "うどんの主な原料は？",
+    "options": ["小麦粉", "米粉", "そば粉", "とうもろこし粉"],
+    "answer": "小麦粉",
+    "difficulty": "normal"
+  },
+  {
+    "question": "お好み焼きの主な材料は何？",
+    "options": ["キャベツ", "じゃがいも", "にんじん", "たまねぎ"],
+    "answer": "キャベツ",
+    "difficulty": "normal"
+  },
+  {
+    "question": "味噌汁の主な調味料は？",
+    "options": ["味噌", "醤油", "塩", "砂糖"],
+    "answer": "味噌",
+    "difficulty": "normal"
+  },
+  {
+    "question": "日本で最も消費される魚は？",
+    "options": ["サンマ", "サケ", "マグロ", "イワシ"],
+    "answer": "サンマ",
+    "difficulty": "hard"
+  },
+  {
+    "question": "てんぷらの衣に使う材料は？",
+    "options": ["小麦粉と水", "米粉と水", "パン粉", "そば粉"],
+    "answer": "小麦粉と水",
+    "difficulty": "normal"
+  },
+  {
+    "question": "日本の伝統的な甘味で、餅にあんこを包んだものは？",
+    "options": ["大福", "団子", "柏餅", "最中"],
+    "answer": "大福",
+    "difficulty": "normal"
+  },
+  {
+    "question": "納豆の原料は？",
+    "options": ["大豆", "小豆", "黒豆", "そら豆"],
+    "answer": "大豆",
+    "difficulty": "normal"
+  },
+  {
+    "question": "おにぎりの形として一般的でないのは？",
+    "options": ["三角", "丸", "四角", "星形"],
+    "answer": "星形",
+    "difficulty": "hard"
+  },
+  {
+    "question": "すき焼きの割り下の主な調味料は？",
+    "options": [
+      "醤油・砂糖・みりん",
+      "味噌・砂糖・酒",
+      "塩・醤油・酢",
+      "塩・砂糖・みりん"
+    ],
+    "answer": "醤油・砂糖・みりん",
+    "difficulty": "normal"
+  },
+  {
+    "question": "お茶漬けにかけるものは？",
+    "options": ["お湯", "お茶", "味噌汁", "醤油"],
+    "answer": "お茶",
+    "difficulty": "normal"
+  },
+  {
+    "question": "抹茶はどの植物から作られる？",
+    "options": ["茶葉", "コーヒー豆", "ハーブ", "シソ"],
+    "answer": "茶葉",
+    "difficulty": "normal"
+  },
+  {
+    "question": "おでんの主な具材でないものは？",
+    "options": ["大根", "たまご", "カレー", "こんにゃく"],
+    "answer": "カレー",
+    "difficulty": "hard"
+  },
+  {
+    "question": "日本の伝統的な麺類、そばの原料は？",
+    "options": ["そば粉", "小麦粉", "米粉", "とうもろこし粉"],
+    "answer": "そば粉",
+    "difficulty": "normal"
+  },
+  {
+    "question": "漬物に使われる代表的な野菜は？",
+    "options": ["大根", "トマト", "きゅうり", "キャベツ"],
+    "answer": "大根",
+    "difficulty": "normal"
+  },
+  {
+    "question": "たこ焼きの中に入っているものは？",
+    "options": ["タコ", "エビ", "イカ", "サケ"],
+    "answer": "タコ",
+    "difficulty": "normal"
+  },
+  {
+    "question": "和菓子の一種「最中」は何でできている？",
+    "options": [
+      "薄い餅の皮であんこを包む",
+      "もち米を蒸したもの",
+      "餅の上にあんこをのせたもの",
+      "小麦粉の焼き菓子"
+    ],
+    "answer": "薄い餅の皮であんこを包む",
+    "difficulty": "hard"
+  },
+  {
+    "question": "しゃぶしゃぶで使う肉は一般的にどれ？",
+    "options": ["薄切り牛肉", "鶏肉", "豚肉", "ラム肉"],
+    "answer": "薄切り牛肉",
+    "difficulty": "normal"
+  },
+  {
+    "question": "おせち料理に入っていないものは？",
+    "options": ["栗きんとん", "黒豆", "カレーライス", "伊達巻"],
+    "answer": "カレーライス",
+    "difficulty": "hard"
+  },
+  {
+    "question": "だしの材料としてよく使われるものは？",
+    "options": ["昆布", "トマト", "じゃがいも", "キャベツ"],
+    "answer": "昆布",
+    "difficulty": "normal"
+  }
+]
